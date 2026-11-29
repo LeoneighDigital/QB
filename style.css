@@ -99,29 +99,44 @@ header {
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
-    padding: 1rem 0;
+    padding: 0.75rem 0; /* Reduced padding for mobile */
 }
 
 .header-content {
     display: flex;
-    justify-content: space-between;
+    justify-content: center; /* Centers the logo */
     align-items: center;
 }
 
 .logo {
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: 1.1rem;
+    font-size: 1rem; /* Reduced size for mobile */
     letter-spacing: -0.05em;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.4rem;
+    line-height: 1; /* Fixes vertical misalignment */
 }
 
 .logo .monogram {
     color: var(--accent);
     font-family: var(--font-mono);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
+    line-height: 1;
+}
+
+@media (min-width: 768px) {
+    header {
+        padding: 1rem 0;
+    }
+    .logo {
+        font-size: 1.1rem;
+        gap: 0.5rem;
+    }
+    .logo .monogram {
+        font-size: 0.9rem;
+    }
 }
 
 /* --- Hero Section --- */
@@ -199,6 +214,12 @@ header {
     font-size: clamp(0.9rem, 2vw, 1.1rem);
     max-width: 600px;
     margin: 0 auto;
+}
+
+.hero-cta {
+    margin-top: 1.5rem;
+    padding: 1rem 2rem; /* Made slightly larger to stand out */
+    font-size: 1rem;
 }
 
 /* --- Portfolio Grid --- */
